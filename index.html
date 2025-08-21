@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Snak & Drink — Balqis Alilah</title>
+  <meta name="description" content="Toko makanan ringan dan minuman kekinian — Snak & Drink by Balqis Alilah">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating audio control -->
+  <button id="audioToggle" class="floating-btn" aria-label="Toggle music" title="Music On/Off">♪</button>
+
+  <!-- Cart button -->
+  <button id="cartButton" class="floating-btn cart" aria-label="Keranjang">
+    <span class="icon">🛒</span>
+    <span id="cartCount" class="badge">0</span>
+  </button>
+
+  <header class="nav">
+    <div class="brand">
+      <div class="logo">SD</div>
+      <div class="brand-text">
+        <h1>Snak &amp; Drink</h1>
+        <p>by Balqis Alilah</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#about">Tentang</a>
+      <a href="#checkout">Checkout</a>
+      <a href="javascript:void(0)" id="playMusic">Play Music</a>
+    </nav>
+  </header>
+
+  <!-- Hero with slider -->
+  <section class="hero">
+    <div class="slider" id="slider">
+      <div class="slides">
+        <img src="assets/images/slide1.svg" alt="Snak & Drink Slide 1">
+        <img src="assets/images/slide2.svg" alt="Snak & Drink Slide 2">
+        <img src="assets/images/slide3.svg" alt="Snak & Drink Slide 3">
+        <img src="assets/images/slide4.svg" alt="Snak & Drink Slide 4">
+      </div>
+      <button class="slide-btn prev" aria-label="Sebelumnya">❮</button>
+      <button class="slide-btn next" aria-label="Berikutnya">❯</button>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="hero-text">
+      <h2 class="reveal">Fresh • Fun • Tasty</h2>
+      <p class="reveal delay">Makanan ringan &amp; minuman kekinian rasa bintang lima harga ramah dompet.</p>
+      <a href="#menu" class="cta reveal more-delay">Lihat Menu</a>
+    </div>
+  </section>
+
+  <!-- Menu grid -->
+  <section id="menu" class="section">
+    <h3 class="section-title">Menu Favorit</h3>
+    <div class="grid" id="productGrid">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section muted">
+    <div class="container about">
+      <div>
+        <h3>Kenapa Snak &amp; Drink?</h3>
+        <ul class="checks">
+          <li>Bahan premium, rasa maksimal.</li>
+          <li>Racikan minuman kekinian yang balance, nggak bikin enek.</li>
+          <li>Kemasan cakep, siap jadi teman nongkrong atau nugas.</li>
+        </ul>
+      </div>
+      <div class="card glow">
+        <h4>Promo Hari Ini</h4>
+        <p><strong>Buy 2 Drinks</strong> get <strong>10% off</strong>. Otomatis di keranjang.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkout -->
+  <section id="checkout" class="section">
+    <h3 class="section-title">Checkout</h3>
+    <div class="checkout">
+      <div class="order card">
+        <h4>Ringkasan Pesanan</h4>
+        <div id="orderSummary"></div>
+      </div>
+      <form id="checkoutForm" class="card">
+        <h4>Data Pembeli</h4>
+        <label>Nama Lengkap<input type="text" name="name" required placeholder="Nama kamu" /></label>
+        <label>Email<input type="email" name="email" required placeholder="email@contoh.com" /></label>
+        <label>No. HP<input type="tel" name="phone" required placeholder="08xxxxxxxxxx" /></label>
+        <label>Alamat Kirim<textarea name="address" required placeholder="Tulis alamat lengkap"></textarea></label>
+        <button type="submit" class="cta wide">Place Order</button>
+        <p class="small">* Ini demo. Tidak ada pembayaran asli.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer">
+    <div class="drawer-header">
+      <h4>Keranjang</h4>
+      <button id="closeCart" aria-label="Tutup">✕</button>
+    </div>
+    <div id="cartItems" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <div id="cartTotals"></div>
+      <button id="checkoutBtn" class="cta wide">Checkout</button>
+    </div>
+  </aside>
+
+  <footer class="footer">
+    <p>© <span id="year"></span> Snak &amp; Drink — Balqis Alilah</p>
+  </footer>
+
+  <audio id="bgm" loop src="assets/bg-ambient.wav" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
